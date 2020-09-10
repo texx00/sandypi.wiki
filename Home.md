@@ -1,0 +1,47 @@
+# Welcome to the sandypi wiki!
+
+This wiki will grow in time. At the moment is dedicated to the app development.
+
+At the moment the app is not that complex but some details can be useful if you want to start putting some time into its development.
+
+If something is not clear or you need help open an issue.
+
+
+## Visual Studio Code debugging setup
+
+The project is developed with VS Code. It is possible to setup the debugger to run the flask server with some simple steps:
+* create a launch.json file
+* add a configuration
+* select the Flask launch type
+* insert "UIServer" as the application name
+
+If you want to test the connection also from other devices it is necessary to add the following line in the "args" section of the launch.json configuration:
+`"--host=0.0.0.0"`
+Without this additional option the server will be available only on the running device at `127.0.0.1:5000`
+
+To see the NCFeeder terminal windows it is possible to add an environment variable: `"SHOW_FEEDER_TERMINAL" : "true"`
+If the variable is added to the 'launch.json' configuration file (in the 'env' section) it will run only for the selected configuration
+
+While coding the NCFeeder part, it is possible to set the `RUN_FEEDER_MANUALLY : "true"` environment variable. This variable stops the server to start automatically the NCFeeder process. The process can be started manually with: ```(env)> python NCFeeder/run.py```
+
+**IMPORTANT NOTE:** vscode debugger do not send the SIGKILL and for this reason the feeder process is not stopped automatically. To kill the subprocess it is necessary to use CTRL+C in the terminal window. When working on the NCFeeder it may be easier to let the server alive and refresh just the feeder script by setting the RUN_FEEDER_MANUALLY variable.
+
+
+## Python dependencies
+
+To update the requirements.txt file (necessary when a new python module is added to the environment) run the `update_requirements.bat`
+
+If you are developing on linux you can find the correct pip freeze sequence inside that .bat file
+
+
+## Flask database
+
+The project uses flask-migrate.
+When the database requires a schema variation, it is necessary to use the `flask db migrate` command as explained in `UIserver/database.py`.
+
+Flask-migrate is a powerful tool to manage the migration between versions automatically and allow to update from one version of the schema to another flawlessly
+
+
+## Compatibility
+
+The software is intended to run primarily on a Raspberry Pi. For this reason, before mergin the pull requests, testing on that platform must be performed.
