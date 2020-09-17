@@ -20,12 +20,21 @@ If you want to test the connection also from other devices it is necessary to ad
 Without this additional option the server will be available only on the running device at `127.0.0.1:5000`
 
 To see the NCFeeder terminal windows it is possible to add an environment variable: `"SHOW_FEEDER_TERMINAL" : "true"`
-If the variable is added to the 'launch.json' configuration file (in the 'env' section) it will run only for the selected configuration
+See also ["Environmental variables"](#environmental-variables).
 
 While coding the NCFeeder part, it is possible to set the `RUN_FEEDER_MANUALLY : "true"` environment variable. This variable stops the server to start automatically the NCFeeder process. The process can be started manually with: ```(env)> python NCFeeder/run.py```
 
 **IMPORTANT NOTE:** vscode debugger do not send the SIGKILL and for this reason the feeder process is not stopped automatically. To kill the subprocess it is necessary to use CTRL+C in the terminal window. When working on the NCFeeder it may be easier to let the server alive and refresh just the feeder script by setting the RUN_FEEDER_MANUALLY variable.
 
+## Environmental variables
+
+Development environmental variables can be set in the .env file (flask uses python-dotenv module to keep track of environmental variables).
+
+Production environmental variables must be set in the .flaskenv file.
+
+The .env file is not under source control. You can copy the .env.template file and set the variables as you need.
+
+With VSCode is possible to set also "launch configuration" specific variables by setting them in the launch.json file in the 'env' section.
 
 ## Python dependencies
 
