@@ -54,3 +54,9 @@ Flask-migrate is a powerful tool to manage the migration between versions automa
 ## Compatibility
 
 The software is intended to run primarily on a Raspberry Pi. For this reason, before mergin the pull requests, testing on that platform must be performed.
+
+## How to help
+
+If you have an idea code it and open a pull request or if you are unsure open an issue and we will discuss about it.
+
+If you want to contribute but you don't know what to do, check the issues to find something that requires attention or open the project with an extension that allows you to see the "TODO" comments in the program. I do not copy all of them as issues but there may be something interesting there.
